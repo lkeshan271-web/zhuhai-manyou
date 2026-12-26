@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08121b">
+<title>望月山下 · 珠海漫游 | 6.7.1 分享版</title>
+<meta name="description" content="从珠海二中出发，步行或开车看日月贝、香山湖公园和珠海海岸。可自由切换昼夜和天气，沿途留影。非官方 3D 漫游作品。">
+<meta property="og:title" content="望月山下 · 珠海漫游">
+<meta property="og:description" content="从珠海二中出发，步行或开车看日月贝、香山湖公园和珠海海岸。可自由切换昼夜和天气，沿途留影。非官方 3D 漫游作品。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lkeshan271-web.github.io/zhuhai-manyou/">
+<meta property="og:image" content="https://lkeshan271-web.github.io/zhuhai-manyou/ri-yue-bei-84f20912922e8297.jpg">
+<meta property="og:image:alt" content="珠海大剧院暮色，游戏实机画面">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./moon-8d6b623acd91dd62.svg" type="image/svg+xml">
+<link rel="preload" href="./ri-yue-bei-84f20912922e8297.jpg" as="image">
+<link rel="preload" href="./roam-37160ace0a8e95be.js" as="script" integrity="sha384-X9Sm3kRuamD4Gi4PLxPzsXWCZzXHVvD71ou5PbKz++apoUrFT1jLqHnrMyRfPAoP">
+
+<style>*{box-sizing:border-box}
+:root{--accent:#ffd05d;--deep:#121b21;--frost:#afcad4;--face:"Bahnschrift","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;--mono:"Consolas","Bahnschrift",monospace;--gap:clamp(18px,2.14vw,44px);--tint:rgba(9,15,22,.84);--hot:#ffb72f;color-scheme:dark}
+body,html{margin:0;height:100%;width:100%;overflow:hidden;background:#0d161d;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;font:15px/1.4 var(--face);-webkit-font-smoothing:antialiased}
+button{color:inherit;font:inherit;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.055em;transition:background .17s,transform .17s,opacity .15s}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{pointer-events:none;opacity:.42}button:active{transform:scale(.974)}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;display:block;flex-shrink:0}kbd{font:600 12px/1.28 var(--mono);letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;text-transform:uppercase;border:1px solid #e1e9ed77;min-width:20px;padding:2px 5px;color:#f9fbfc;background:#12192097;border-radius:3px;box-shadow:inset 0 -2px #e1e9ed18;white-space:nowrap}
+#display,#pause,#loading{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#display{cursor:pointer;display:block}body.live #display{cursor:none}
+.quote{color:var(--accent);font:600 12px/1.15 var(--mono);letter-spacing:.079em;white-space:nowrap}
+button.yellow{color:#161d25;font-weight:750;text-shadow:none;background:linear-gradient(113deg,#ffde87,#ffca49 72%,#ffc33d);box-shadow:0 3px 16px #181d242c,inset 0 1px #fff4af;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0% 100%,0% 9px)}
+button.yellow:hover{background:#ffe391}
+#interface{position:absolute;z-index:2;bottom:max(env(safe-area-inset-bottom),clamp(12px,2.1vh,30px));inset-inline:0;display:flex;justify-content:center;pointer-events:none}
+#keys,#bindingsBar,#touch,#keys span{display:flex;align-items:center;justify-content:center}
+#keys{padding:8px 16px;gap:15px;max-width:calc(100% - 16px);flex-wrap:wrap;row-gap:6px;border-radius:5px;background:#09111dc4;box-shadow:inset 0 1px #f5f9ff1c,0 1px 6px #060b1414;color:#f1f4f7;font:500 clamp(12px,.74vw,16px)/1.35 var(--face);white-space:nowrap}
+#bindingsBar{gap:clamp(10px,.94vw,20px);flex-wrap:wrap;row-gap:5px}
+#keys span{gap:.46em}
+#keys kbd{font-size:.91em;line-height:1.13;border-color:#ebedf45e;background:#d7e1ef0e;min-width:1.56em;padding:.22em .41em}
+#play{color:var(--accent);pointer-events:auto;font-weight:700;margin:-5px -1px;padding:6px 10px 6px 0;gap:5px}
+#play:hover{color:#fff}
+#stats{font:600 .94em/1.25 var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+body.clean #interface,body.paused #interface{display:none}
+#lookPrompt{display:none}
+body.needsLook #lookPrompt{display:block;position:fixed;left:50%;top:3vh;transform:translateX(-50%);background:#071529d9;border:1px solid #ffffff24;color:#edfaff;font:500 14px/1.5 var(--face);padding:.45em 1em;border-radius:8px}
+body.live.needsLook #display{cursor:pointer}
+body.live.unlocked #display{cursor:grab}
+body.live.unlocked #display:active{cursor:grabbing}
+#topHudBar{position:fixed;top:max(env(safe-area-inset-top),3.4vh);right:max(env(safe-area-inset-right),2vw);display:flex;align-items:center;gap:8px;z-index:4;pointer-events:auto}
+#clockHUD,#weatherHUD,#quickBtn{display:flex;align-items:center;gap:6px;padding:7px 11px;background:#09111dc4;border-radius:5px;box-shadow:inset 0 1px #f5f9ff1c,0 1px 6px #060b1414;font:600 clamp(13px,.88vw,17px)/1.2 var(--face);color:#f3f7fa;white-space:nowrap}
+#clockHUD{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.035em;pointer-events:none}
+#clockHUD svg{color:var(--accent);width:1.18em;height:1.18em}
+#weatherHUD i{font-style:normal;color:var(--accent);font-size:1.05em}
+#weatherHUD:hover,#quickBtn:hover{background:#122436e6;color:#fff}
+#quickBtn kbd{font-size:.82em;padding:1px 5px;border-color:#ffd05d77;color:var(--accent)}
+#quickDrawer{position:fixed;top:calc(max(env(safe-area-inset-top),3.4vh) + 46px);right:max(env(safe-area-inset-right),2vw);width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;z-index:5;pointer-events:auto;background:linear-gradient(135deg,#0b1927f2,#102333ea);border:1px solid #ffd05d38;border-radius:10px;padding:13px 14px;box-shadow:0 10px 30px #040d1888;backdrop-filter:blur(12px)}
+#quickDrawer header{display:flex;align-items:center;gap:8px;padding:0 0 9px;border-bottom:1px solid #ffffff1c;margin-bottom:10px}
+#quickDrawer header strong{font-size:15px;letter-spacing:.08em;color:var(--accent)}
+#quickDrawer header small{font-size:11px;color:#9eb7c4;margin-left:auto}
+#quickClose{width:26px;height:26px;border-radius:4px;font-size:19px;color:#c7d8e0;background:#ffffff10}
+#quickClose:hover{background:#ffffff24;color:#fff}
+.qGroup{margin-bottom:10px}
+.qGroup:last-child{margin-bottom:0}
+.qGroup>small{display:block;font-size:11px;color:#98b5c2;letter-spacing:.08em;margin-bottom:5px}
+.qRow{display:flex;gap:6px;margin-bottom:5px}
+.qRow:last-child{margin-bottom:0}
+.qRow button{flex:1;padding:7px 6px;border-radius:5px;background:#1a3144a8;border:1px solid #e6f2f81c;color:#eaf2f7;font-size:12.5px;font-weight:600;justify-content:center;gap:5px}
+.qRow button:hover{background:#25465fe0;border-color:#ffd05d88}
+.qRow button.selected{background:#ffd05d22;border-color:#ffd05dc9;color:#ffdc7d}
+.qRow button kbd{font-size:10.5px;padding:1px 4px}
+.qRow button b{color:var(--accent);font-family:var(--mono);font-size:11.5px}
+#weathers{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.clean #topHudBar,body.clean #quickDrawer,body.clean #stampToast,body.paused #topHudBar,body.paused #quickDrawer{display:none!important}
+#pause,#loading{z-index:6;background:linear-gradient(96deg,rgba(6,14,22,.95),rgba(6,14,22,.75) 36%,rgba(4,14,23,.29) 78%);backdrop-filter:blur(10px);display:flex;align-items:center;padding:clamp(16px,5vw,90px)}
+.sheet{display:flex;flex-direction:column;position:relative;width:min(520px,100%);max-height:94vh;animation:intro .21s ease both}header{display:flex;align-items:center;gap:18px;padding:14px 0 24px}
+h1,h2,h3,p{margin:0}.logo{width:48px;height:48px;color:var(--accent)}h1{font-size:26px;letter-spacing:.14em;line-height:1.3}
+header small,#loading small,footer{font:600 11px var(--mono);letter-spacing:.14em;color:#b2c1cc}
+#resume{margin-left:auto;padding:12px 17px;font-size:14px}
+nav{display:flex;border-bottom:1px solid #ffffff36;margin-bottom:23px}nav button{padding:11px 8px 14px;border-bottom:3px solid transparent;flex:1;color:#c6ced4;font-weight:600;font-size:15px}nav button:hover{background:#ffffff13}nav button.active{border-color:var(--accent);color:var(--accent)}
+.section{overflow-y:auto;scrollbar-color:#687583 #18233b20;scrollbar-width:thin;min-height:280px;touch-action:pan-y;padding:3px 3px 6px 1px}
+h2{font-size:clamp(28px,3vw,43px);margin:4px 0 18px;letter-spacing:.08em}h3{font-size:14px;color:#e9eff4;letter-spacing:.09em;margin:0 0 10px}
+.row{padding:14px 17px;background:rgba(80,102,118,.22);margin:5px 0;width:100%;justify-content:space-between;text-align:left;border-left:2px solid transparent}
+.row span{font-size:15px;font-weight:600}.row small{display:block;font-size:12px;font-weight:400;color:#c2d2da;letter-spacing:.03em;margin-top:3px}.row:hover,.choice button:hover{background:#a7c3d630;border-color:#ffc84b}
+.row.primary{border-color:var(--accent);background:#ffcf580f;color:var(--accent)}
+.record{display:flex;gap:3px;justify-content:flex-start;margin-bottom:21px}.record span{width:50%;display:flex;flex-direction:column;color:#a9bcca;letter-spacing:.1em;font-size:12px}.record b{font:600 23px var(--mono);color:white;margin-top:3px}
+.choice{display:grid;gap:6px;grid-template-columns:repeat(4,1fr);margin-bottom:22px}
+.choice button{background:#92aebe1c;color:#e9eef0;border:1px solid #ffffff09;padding:11px 4px;font-size:14px}
+button.selected,.choice button.selected{color:#ffce52;border-color:#ffce5293;background:#ffce520f}
+.range,.switch{display:flex;gap:15px;align-items:center;padding:11px 7px;font-size:14px;letter-spacing:.03em;border-top:1px solid #ffffff1d;white-space:nowrap}
+input{accent-color:var(--accent);cursor:pointer}.range input{margin-left:auto;width:52%}.range output{width:35px;text-align:right;font:500 15px var(--mono);color:var(--accent)}
+.switch input{margin-left:auto;width:18px;height:18px}
+footer{display:flex;justify-content:space-between;margin-top:18px;padding:17px 0;border-top:1px solid #c5dae22b;font-size:11px;letter-spacing:.095em}
+#bindings{padding:0;margin:0 0 19px;display:grid;grid-template-columns:auto 1fr;row-gap:0}#bindings dd,#bindings dt{margin:0;line-height:24px;border-top:1px solid #ffffff23;padding:7px 0;font-size:14px}
+#bindings dd{text-align:right;color:#ffda88;font-weight:600}.section p{font-size:13px;line-height:1.75;color:#b4c1c8}
+#loading{z-index:10;background:radial-gradient(ellipse at 50% 40%,#24313c,#0a1018 79%);justify-content:center;text-align:center}#loading .logo{margin:0 auto 23px;filter:drop-shadow(0 0 21px #ffcf5850);width:66px;height:66px}
+#loading h1{font-size:36px;letter-spacing:.18em;margin-left:.19em;margin-bottom:8px}#loading p{font-size:13px;color:#c8d6de;letter-spacing:.08em;white-space:normal}
+#track{height:2px;background:#a3c0d52e;width:min(66vw,326px);margin:32px auto 14px;position:relative}#track i{position:absolute;inset:0;background:#ffcf59;transform-origin:left;transform:scaleX(.036);transition:transform .4s}
+@keyframes intro{from{transform:translateX(-18px);opacity:.2}to{transform:none;opacity:1}}
+.touch #keys{pointer-events:none;padding:6px 10px}.touch #bindingsBar,body.touch:not(.live) #touch{display:none}
+.touch:not(.live) #play{padding:10px}
+#touch{gap:clamp(8px,3vw,34px)}
+#touch button,#stick{pointer-events:auto;touch-action:none}
+#touch button{font-size:13px;min-height:44px;min-width:40px;padding:3px}
+#stick{position:relative;display:grid;place-items:center;border:1px solid #c7d9ea73;border-radius:50%;height:62px;width:62px;background:#cbd9e112}
+#stick i{width:25px;height:25px;border-radius:50%;border:1px solid #ffffffac;background:#ffffff66}
+@media(max-width:850px),(pointer:coarse){
+ #pause{padding:14px 20px}.sheet{max-height:98vh}footer{display:none}header{padding:7px 0 12px}nav{margin-bottom:13px}.section{min-height:0}.choice button{font-size:12px}.range{gap:6px}#resume{font-size:12px;padding:11px}h1{font-size:19px}header small{font-size:9px}
+ #keys{gap:6px 10px;padding:6px 10px}
+}
+@media(max-width:590px){#loading h1{font-size:26px}#bindingsBar{display:grid;grid-template-columns:repeat(3,auto)}#keys span{justify-content:flex-start}}
+@media(max-height:470px){header .logo{display:none}#interface{bottom:max(env(safe-area-inset-bottom),6px)}}
+@media(max-width:330px){#touch{gap:5px}#bindingsBar{grid-template-columns:repeat(2,auto)}}
+#settings{min-height:0;overscroll-behavior:contain}
+.daySwitch{padding:3px 0 10px;border-top:none;font-weight:600;letter-spacing:.09em;gap:12px}
+#dayTime{flex:1;min-width:0;touch-action:none}
+#dayReadout{width:5.2ch}
+#settings h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+#settings h3 small,.daySwitch small{font-weight:400;letter-spacing:0;font-size:12px;color:#c2d2da;white-space:normal}
+#quality,#lights{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:640px),(max-height:500px){
+ #topHudBar{top:max(env(safe-area-inset-top),10px);right:max(env(safe-area-inset-right),10px);gap:5px}
+ #clockHUD,#weatherHUD,#quickBtn{font-size:12px;padding:5px 8px;gap:4px}
+ #guide{max-width:calc((100vw - 100px)/.86)}
+ #settings .choice{gap:4px;margin-bottom:13px}
+ #settings .choice button{padding:9px 1px;letter-spacing:0}
+}
+@media(max-width:350px){#lights{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:500px){footer{display:none}header{padding:3px 0 8px}nav{margin-bottom:10px}}
+body.lite #pause,body.lite #loading{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.lite #pause{background:linear-gradient(90deg,#091321fa,#090f19ca 65%,#10172291)}
+#guide{display:flex;align-items:center;gap:12px;position:fixed;top:3.4vh;left:2vw;padding:12px 17px 12px 12px;border-radius:5px;background:#0d1d2be0;box-shadow:0 4px 16px #10182130;border-left:3px solid var(--accent);pointer-events:none}
+#heading{height:32px;width:32px}
+#guideName{font-size:16px;letter-spacing:.08em}
+#guide small{display:block;color:#c1d2df;font-size:12px;margin-top:2px}
+#remaining{font:600 14px var(--mono);color:var(--accent);margin-left:12px}
+body.clean #guide,body.paused #guide{display:none}
+#inspect{position:fixed;left:50%;top:70%;transform:translate(-50%,-50%);display:flex;gap:9px;align-items:center;padding:8px 13px;pointer-events:auto;background:#081725d9;color:#f7fafb;font-size:14px;border-radius:5px;border:1px solid #c4d8e236;white-space:nowrap}
+#inspect kbd{color:var(--accent)}#inspect:not(.ready) kbd{display:none}
+@media(max-width:640px),(max-height:500px){#guide{top:10px;transform:scale(.86);transform-origin:left top}}
+
+
+/* 开始前保留校门的完整视野，三个入口和常用操作独立于行走提示。 */
+body.live #welcome,body.live #startMap,body.live #firstSteps,body:not(.live) #bindingsBar{display:none!important}
+body:not(.live) #interface{
+ --edge:clamp(28px,5vw,106px);flex-direction:column;align-items:flex-start;bottom:0;
+ padding:7vh var(--edge) clamp(24px,5.9vh,90px);
+ background:linear-gradient(0deg,#031321cc,rgba(3,17,34,.52) 33%,transparent 95%)
+}
+#welcome{color:white;text-shadow:0 2px 10px #03111ec9;isolation:isolate;margin-bottom:clamp(18px,3vh,37px)}
+#welcome span{display:flex;gap:13px;align-items:center;font:600 clamp(13px,1vw,19px)/1.2 var(--face);color:#ffe39e;letter-spacing:.3em}
+#welcome span::before{content:'';display:block;width:32px;height:2px;background:#ffdb85}
+#welcome h2{font:700 clamp(42px,4.15vw,85px)/1.29 'STZhongsong','Songti SC','SimSun',serif;letter-spacing:.105em;margin:6px 0}
+#welcome p{font:500 clamp(13px,1vw,18px)/1.3 var(--face);letter-spacing:.13em;color:#fff}
+body:not(.live) #keys{padding:0;background:none;box-shadow:none;gap:clamp(9px,.9vw,16px);font-size:clamp(14px,.95vw,18px)}
+body:not(.live) #keys button{
+ pointer-events:auto;display:flex;gap:10px;height:clamp(44px,5.45vh,64px);
+ margin:0;padding:0 clamp(15px,1.6vw,32px);border-radius:4px;font-weight:600;
+ border:1px solid #f3f7ff66;background:#081825c9;color:white;transition:background .18s
+}
+body:not(.live) #keys button:hover{background:#33495d}
+body:not(.live) #keys #play{background:#ffda81;color:#142438;border-color:#ffda81;gap:clamp(20px,2.1vw,50px);font-weight:700}
+body:not(.live) #keys #play:hover{background:#ffeca6}
+body:not(.live) #keys kbd{font-size:.82em}
+#firstSteps{position:fixed;bottom:clamp(30px,7.12vh,112px);right:var(--edge);display:flex;gap:16px;font-size:clamp(12px,.85vw,16px);text-shadow:0 1px 4px #041120}
+#firstSteps kbd{background:#04172a4d}
+#bindings{margin-top:15px}
+#help p+p{margin-top:10px}
+@media(max-width:980px){#firstSteps{display:none}}
+@media(max-height:570px){#welcome span,#welcome p{display:none}#welcome h2{font-size:32px;margin:0}#welcome{margin-bottom:9px}}
+
+#driveHUD,#carReset,.driveHint{display:none}
+#startDrive{pointer-events:auto;gap:8px;display:flex;font-weight:750;align-items:center;color:#ffd361;padding:6px 8px;margin:-5px -3px}
+#startDrive svg{width:19px;height:19px}
+#startDrive:hover{color:white}
+body.live #startDrive,body.driving #guide,body.driving #keys,body.driving #lookPrompt,body.driving #revert,body.driving #restore,body.driving #inspect{display:none!important}
+body:not(.live) #keys .driveHint{display:none}
+body.driving #driveHUD{display:block}
+body.driving #carReset{display:flex}
+body.driving #display{cursor:grab}
+body.driving #display:active{cursor:grabbing}
+#driveHUD{inset:0;position:fixed;pointer-events:none;background:radial-gradient(ellipse at bottom right,#04132380,transparent 21%),radial-gradient(ellipse at bottom left,#08162778,transparent 21%);color:#fff;--g:clamp(21px,2.68vw,55px);--mid:clamp(148px,12.8vw,224px)}
+#miniCluster{position:absolute;left:var(--g);bottom:var(--g);display:flex;flex-direction:column;align-items:center;width:var(--mid)}
+#cityDial{width:100%;position:relative;aspect-ratio:1;border-radius:50%;border:3px solid #f9ebcfed;box-shadow:0 2px 16px #04101d77,0 0 0 3px #0e2c3ece,inset 0 0 0 1px #263d43;background:#0e2732}
+#miniTown{width:100%;height:100%;border-radius:50%;display:block}
+#miniNorth{position:absolute;margin:-10px;font:800 12px/20px Arial;color:#fff3d8;text-align:center;background:#1c3745;border:1px solid #fff4c6cf;width:21px;height:21px;border-radius:50%;box-shadow:0 1px 6px #0005}
+#streetLine{margin-top:13px;background:linear-gradient(100deg,#0a1a25df,#0e2334da);border-radius:5px;box-shadow:0 2px 8px #0003;padding:6px 11px;display:flex;max-width:25vw;align-items:center;justify-content:center;gap:10px;white-space:nowrap;font-weight:750;font-size:clamp(13px,1vw,18px)}
+#streetName{overflow:hidden;text-overflow:ellipsis}
+#streetZone{color:#e7d7af;font-size:.8em}
+#speedCluster{width:clamp(170px,14.1vw,296px);position:absolute;bottom:var(--g);right:var(--g);font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #04203a96}
+.speedCell{display:flex;align-items:end;justify-content:space-between;gap:5px;font-family:Arial,sans-serif}
+.speedCell>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.speedCell strong{font-size:clamp(55px,4.94vw,99px);font-weight:800;font-style:italic;line-height:.85;letter-spacing:-.062em}
+#gearStage,#gearNow{font:italic bold clamp(14px,1.1vw,23px) Arial;width:1.74em;text-align:center}
+#gearStage{background:#ffd45c;color:#17253a;text-shadow:none;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
+#gearNow{margin-top:3px}
+.speedUnits{font:bold italic clamp(12px,1vw,18px) Arial;color:#ecf1f2}
+#beams{height:13px;width:21px;margin-bottom:7px;border:2px solid currentColor;border-radius:3px 6px 6px 3px;font-size:0;color:#e2ebee8c;position:relative}
+#beams:after{content:"";position:absolute;left:-9px;top:0;width:6px;height:2px;background:currentColor;box-shadow:0 4px currentColor,0 8px currentColor}
+#beams.on{color:#8df4d5;filter:drop-shadow(0 0 4px #76eed33d)}
+#revStrip{height:6px;transform:skew(-20deg);margin:11px 0 6px;background:#fff5;mask-image:repeating-linear-gradient(to right,#000 0,#000 7px,transparent 7px,transparent 9px);box-shadow:0 1px 4px #09142685}
+#revStrip>div{height:100%;width:100%;transform-origin:left;background:linear-gradient(to right,#fff2b8,#fbd051 74%,#ff7246)}
+#tripBottom{color:#fff;font-size:clamp(12px,.94vw,19px);font-weight:700;display:flex;justify-content:space-between}
+#drivingStyle{letter-spacing:.15em;color:#ffe8a3;font-size:.9em}
+#driveInstructions{position:absolute;bottom:2.42vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:1.17vw;border-radius:5px;white-space:nowrap;padding:8px 12px;background:#0b1725ad;color:white;font-weight:500;font-size:clamp(12px,.78vw,17px);box-shadow:0 2px 12px #00101d21;transition:opacity .35s}
+#driveInstructions kbd{font-size:inherit;margin-right:2px}
+.driving.rolling #driveInstructions{opacity:0}
+#circuitHud{position:absolute;top:var(--g);left:var(--g);color:#ffffff;min-width:257px;border-radius:8px;background:linear-gradient(111deg,#0a192ae6,#0f2436ca);border-left:3px solid #ffc955;padding:13px 15px;font-weight:700;font-size:clamp(14px,1.07vw,19px)}
+#circuitHud header,#circuitHud div{padding:0;margin:0;min-height:0;display:flex;align-items:center;gap:16px;justify-content:space-between}
+#circuitHud b{background:#ffcf5c;color:#112035;font-size:.81em;padding:.23em .47em;border-radius:3px}
+#circuitHud strong{font:italic 700 1.72em Consolas,monospace;font-variant-numeric:tabular-nums}
+#circuitHud span{color:#d1dde5;font-size:.87em;font-variant-numeric:tabular-nums}
+#circuitHud div{margin-top:7px}
+#circuitHud footer{height:3px;border:none;padding:0;min-height:0;margin-top:8px;background:#bdd7eb33;display:block}
+#circuitHud footer i{background:#ffcf5c;display:block;height:100%;transform-origin:left}
+#lapDelta{font:700 .95em Consolas,monospace;padding:2px 6px;border-radius:3px;font-style:normal}
+#lapDelta.ahead{background:#184f3d;color:#6df4be}
+#lapDelta.behind{background:#522026;color:#ff9494}
+#lapSectors{margin-top:6px!important;gap:8px!important;justify-content:flex-start!important;font-size:.76em}
+#lapSectors i{font-style:normal;font-family:Consolas,monospace;color:#b8cdd8;background:#ffffff12;padding:2px 6px;border-radius:3px}
+#lapSectors i.fast{color:#6df4be;background:#174b3a}
+#lapSectors i.slow{color:#ffd282;background:#4b3a17}
+#ghostTag{margin-left:auto;background:#194e61!important;color:#78f0ff!important;font-size:.9em!important;padding:2px 6px!important}
+#townNote{position:fixed;top:max(25px,5.3vh);left:50%;transform:translateX(-50%);color:#fff3d6;background:#102031dd;padding:10px 20px;box-shadow:0 4px 16px #0b182b2d;border-radius:4px;border-bottom:2px solid #f3bd54;white-space:nowrap;font-weight:600;font-size:clamp(13px,.94vw,19px);z-index:5}
+#stampToast{position:fixed;top:calc(max(25px,5.3vh) + 52px);left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:12px;padding:11px 18px;border-radius:8px;background:linear-gradient(110deg,#112636f5,#183446eb);border:1px solid #ffd05d88;box-shadow:0 8px 26px #04101d77;color:#fff7e3;pointer-events:none;animation:intro .25s ease both}
+#stampToast.photo{border-color:#7be6c8b0}
+#stampToast i{font-style:normal;font-size:22px;color:#ffd05d}
+#stampToast.photo i{color:#7cebd0}
+#stampToast strong{display:block;font-size:15px;letter-spacing:.05em}
+#stampToast small{display:block;font-size:12px;color:#b8ced8;margin-top:2px}
+#stampToast b{font:700 13px Consolas,monospace;color:#ffd05d;background:#ffffff12;padding:3px 7px;border-radius:4px}
+#passportModal{position:fixed;inset:0;z-index:26;background:#06131ed4;backdrop-filter:blur(9px);display:grid;place-items:center;padding:clamp(14px,3vw,38px)}
+.passSheet{width:min(920px,100%);max-height:90vh;display:flex;flex-direction:column;background:linear-gradient(140deg,#0f2331fa,#142c3cf5);border:1px solid #ffe9b836;border-radius:14px;padding:22px 26px;box-shadow:0 14px 44px #030b1499}
+.passSheet header{display:flex;align-items:center;gap:16px;padding:0 0 12px}
+.passSheet header small{display:block;color:#d7ba7b;font:700 11px Consolas,monospace;letter-spacing:.12em}
+.passSheet header h2{margin:2px 0 0;font-size:clamp(22px,2.2vw,30px);letter-spacing:.08em}
+.passMeter{margin-left:auto;text-align:right}
+.passMeter strong{display:block;font:700 22px Consolas,monospace;color:#ffd05d}
+.passMeter small{font-size:12px;color:#9cc2cc}
+#passClose{padding:8px 14px;border-radius:6px;background:#ffffff14;border:1px solid #ffffff26;color:#fff7e3;font-weight:600;font-size:13px}
+#passClose:hover{background:#ffffff24}
+.passBar{height:4px;background:#ffffff1c;border-radius:4px;overflow:hidden}
+#passFill{display:block;height:100%;background:linear-gradient(90deg,#ffd05d,#7ee9cb);transform-origin:left;transform:scaleX(0);transition:transform .35s}
+.passSub{font-size:13px;color:#b2cad4;margin:10px 0 14px}
+#passGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;overflow:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#e6e6d244 transparent}
+.passCard{background:#0b1924b5;border:1px solid #ffffff16;border-radius:8px;padding:12px 13px;display:flex;flex-direction:column;gap:5px}
+.passCard.found{border-color:#ffd05d66;background:#162d3cc8}
+.passCard.photo{border-color:#7be6c888}
+.passTop{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#9ab6c2}
+.passBadge{padding:2px 6px;border-radius:3px;font-weight:700;background:#ffffff12;color:#a8bec8}
+.passCard.found .passBadge{background:#ffd05d24;color:#ffd874}
+.passCard.photo .passBadge{background:#7be6c828;color:#82f0d4}
+.passCard h3{margin:2px 0 0;font-size:14.5px;color:#fff7e6;letter-spacing:.03em}
+.passCard p{margin:0;font-size:12px;line-height:1.5;color:#aac0ca;flex:1}
+.passAct{display:flex;gap:6px;margin-top:6px}
+.passAct button{flex:1;padding:5px 7px;border-radius:4px;font-size:12px;font-weight:650;background:#ffffff12;border:1px solid #ffffff22;color:#eaf4f7}
+.passAct button:hover{background:#ffd05d;color:#112330;border-color:#ffd05d}
+.passAct .passLook{color:#8be8ce;border-color:#8be8ce55}
+@media(max-width:1040px){#driveInstructions span:nth-child(-n+2){display:none}#keys span:nth-of-type(3){display:none}}
+
+
+.passSheet{width:min(1240px,96vw);background:linear-gradient(145deg,#142b37,#0d1d2a);padding:24px 30px 28px}
+#passGrid{grid-auto-rows:max-content;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;padding-right:10px;scrollbar-color:#cfb58470 transparent}
+.passCard{overflow:hidden;position:relative;padding:0 13px 13px;border-color:#91b7c12b;background:#192f3b;gap:6px}
+.passCard img{height:clamp(110px,15vh,185px);width:calc(100% + 26px);margin:0 -13px;object-fit:cover}
+.passCard:has(img) .passTop{position:absolute;top:9px;left:9px;right:9px;color:#fff}
+.passTop small,.passBadge,.passCard.found .passBadge,.passCard.photo .passBadge{background:#07141ede;border-radius:4px;padding:3px 7px;font-size:12px;line-height:1.42}
+.passSub{margin:13px 0 17px;max-width:calc(100% - 235px)}
+.passSort{display:flex;gap:8px;align-self:flex-end;margin:-42px 0 14px}
+.passSort button{padding:5px 10px;background:#ffffff0c;border:1px solid #8294ab60;border-radius:4px;font-size:12px;color:#decf9e}
+.passSort button:hover{background:#ffffff1f}
+.passCard h3{font-size:16px;margin:3px 0 0}
+.passCard p{line-height:1.5}
+.passAct .passLook{background:#68c8be19}
+@media(max-width:1260px){#passGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:940px){#passGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.passSort{margin:0 0 7px}.passSub{max-width:100%;margin-bottom:7px}}
+
+#roadCue{display:flex;position:fixed;top:3.5vh;left:2.68vw;align-items:center;background:linear-gradient(100deg,#112331f0,#192f3fe6);min-width:210px;max-width:34vw;border-radius:8px;box-shadow:0 4px 21px #09172b33;padding:12px 21px 13px 14px;gap:15px;border-left:3px solid #ffd066;text-shadow:0 1px 2px #10233187}
+#roadCue div{display:grid;gap:2px}#roadDirection{font:800 42px/1.1 Arial;color:#ffce61}#roadTurn{font:bold clamp(16px,1.2vw,25px) var(--face);color:#ffdf94}#roadInto{font-size:clamp(15px,.99vw,21px);font-weight:700}#roadLeft{font:500 clamp(11px,.73vw,16px) var(--face);color:#becfd5;margin-top:3px}
+#bayMap{position:fixed;inset:0;z-index:23;--ochre:#ffcf67;--navy:#112632;--ink:#1a3542;--muted:#9ab3bb;--white:#fff7e3;--p:clamp(18px,2.3vw,40px);--w:clamp(276px,23.6vw,420px);background:#50899b;color:var(--white);font-family:var(--face);font-size:clamp(13px,.92vw,18px);text-shadow:none}
+#bayMap button{cursor:pointer}
+#bayMap button:focus-visible,#bayMap input:focus-visible{outline:2px solid #fcda83;outline-offset:2px}
+#bayMap button:disabled{opacity:.45;cursor:default}
+#bayMap button:hover:not(:disabled){filter:brightness(1.1)}
+#chartBoard{position:absolute;top:0;left:0;width:100%;height:100%;cursor:grab}
+#chartBoard.overPin{cursor:pointer}
+#chartBoard.panning{cursor:grabbing}
+#bayPanel,#bayTools button,#bayBack,#bayLegend{background:linear-gradient(122deg,#102733f7,#152d3af2);box-shadow:0 7px 25px #21384042,inset 0 0 0 1px #ffffee32}
+#bayPanel{position:absolute;inset:var(--p) auto var(--p) var(--p);width:var(--w);border-radius:13px;display:flex;flex-direction:column;--g:clamp(14px,1.14vw,24px);overflow:hidden;background:linear-gradient(122deg,#142c38,#18313e)}
+#bayPanel header{display:flex;gap:10px;align-items:center;justify-content:flex-start;padding:var(--g) var(--g) 11px}
+#bayPanel header svg{width:36px;height:36px;color:var(--ochre)}
+#bayPanel header small,#bayLic small{display:block;color:#d7ba7b;font-size:.735em;font-family:Consolas,monospace;font-weight:700;letter-spacing:.09em;line-height:1.5}
+#bayPanel header h1{font:700 1.47em/1.3 var(--face);letter-spacing:.09em;color:var(--white);margin:0}
+#bayPassport{margin-left:auto;font-size:.8em;color:#ffd97c;background:#ffd05d1a;border:1px solid #ffd05d55;height:30px;padding:0 9px;border-radius:4px;font-weight:700;white-space:nowrap}
+#baySearch{position:relative;margin:4px var(--g) 9px;display:flex;align-items:center;border-radius:6px;background:#060f186b;box-shadow:inset 0 0 0 1px #f8f5dc26}
+#baySearch svg{position:absolute;left:11px;width:17px;height:17px;color:#c9d6d7}
+#bayQuery{font:500 .94em var(--face);width:100%;user-select:text;background:none;color:white;padding:10px 33px 10px 37px;border:0;border-radius:6px;outline:none;min-width:0}
+#bayQuery::placeholder{color:#8aa8b4}
+#baySearch kbd{position:absolute;right:.88em;color:#b6c9ce;border:1px solid #d3e4ec4d;border-radius:4px;font:600 .85em/1.52 Consolas,monospace;text-align:center;width:1.62em;pointer-events:none}
+#bayQuery:not(:placeholder-shown)+kbd,#bayQuery:focus+kbd{display:none}
+#bayHits button.keyFocus{box-shadow:inset 3px 0 #ffd474;background:#ffe19d21}
+#bayHits button.keyFocus b{color:#ffe19d}
+#eraseQuery{position:absolute;right:3px;color:#c9d6d7;font-size:21px;width:30px;height:100%;justify-content:center}
+#bayTags{display:flex;flex-wrap:wrap;gap:5px;padding:0 var(--g) 10px}
+#bayTags button{font-size:.84em;min-height:2.34em;padding:3px .85em;background:#effbff0d;color:#e2e8e8;border-radius:4px;justify-content:center;flex:auto}
+#bayTags button.chosen{background:#ffda87;color:#223b47;font-weight:750}
+#bayHits{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#e6e6d260 transparent;padding:2px 8px 4px var(--g);border-top:1px solid #f3f7e314}
+#bayHits button{display:flex;width:100%;min-height:4.18em;text-align:left;align-items:center;gap:12px;padding:9px 8px;border-bottom:1px solid #eee7c91c;color:var(--white);border-radius:5px;justify-content:flex-start}
+#bayHits button span{border:1px solid #a2bcb8;transform:rotate(45deg);width:1.65em;height:1.65em;flex:0 0 1.65em;border-radius:3px;display:grid;place-items:center;color:#d3e8df;margin:0 2px}
+#bayHits button i{transform:rotate(-45deg);font-style:normal;font-size:1em}
+#bayHits button div{flex:1;min-width:0}
+#bayHits button b,#bayHits button small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+#bayHits button b{font:650 1.01em/1.34 var(--face)}
+#bayHits button small{font:400 .81em/1.43 var(--face);margin-top:4px;color:#a6bec6}
+#bayHits button em{font:500 .813em Consolas,monospace;color:#bbccd1;white-space:nowrap}
+#bayHits button:hover{background:#e7f3f414}
+#bayHits button.chosen{color:#ffd474;background:#efeab514}
+#bayHits button.chosen span{color:#fed772;border-color:#fed772}
+#bayRoute{padding:14px var(--g) 15px;background:#0d1d26b8;border-top:1px solid #f4e6d042}
+#bayRoute>div:first-child{display:flex;gap:6px;justify-content:space-between;align-items:center}
+#bayRoute b{font-size:1.07em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bayRoute em{font:bold .96em Consolas,monospace;color:var(--ochre);white-space:nowrap}
+#bayRoute p,.bayEmpty{font-size:.84em;color:#adc2c7;line-height:1.4;margin:6px 0 12px}
+#bayActions{display:flex;gap:8px}
+#bayActions button,#bayLic button{flex:auto;font-weight:700;font-size:.93em;justify-content:center;min-height:2.9em;color:#132734;background:#ffd370;border:1px solid #ffdf99;border-radius:5px;padding:5px 9px}
+#bayActions #bayGo,#bayLic #exportTown{color:#fff0cf;background:#b9c3c415;border:1px solid #fdf3d752}
+#bayCancel{font-size:.84em;justify-content:center;width:100%;margin-top:.82em;color:#e6d8bd}
+#bayCorner{position:absolute;top:var(--p);right:var(--p)}
+#bayBack{display:flex;align-items:center;border-radius:7px;min-height:42px;padding:8px 14px;gap:14px;color:var(--white);font-weight:600}
+#bayBack kbd{font-size:.84em;color:#e1ded1;border-color:#f5ebd966}
+#bayTools{display:grid;position:absolute;right:var(--p);gap:8px;top:50%;transform:translateY(-50%)}
+#bayTools button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#fdf2d8;font-size:22px;font-weight:600;padding:5px}
+#bayTools svg{width:30px;height:30px}
+#bayTools #bayCompass svg{width:36px;height:36px}
+#bayCompass.south svg{transform:rotate(180deg)}
+#bayTools #bayAll{font-size:12px}
+#bayLegend{display:flex;align-items:center;gap:6px;position:absolute;left:calc(var(--w) + var(--p) + 18px);bottom:var(--p);height:33px;padding:0 13px;border-radius:5px;font-size:.84em;color:#f1e6cc;pointer-events:none}
+#bayLegend .you{border-right:5px solid transparent;border-left:5px solid transparent;border-bottom:11px solid #52dae6}
+#bayLegend .dest{height:9px;width:9px;background:#ffc74b;transform:rotate(45deg)}
+#bayLegend .way{width:17px;height:3px;border-radius:4px;background:#ffc74b}
+#bayCoord{position:absolute;right:var(--p);bottom:var(--p);display:flex;align-items:end;gap:7px;flex-direction:column}
+#mapMetric{height:21px;font:700 12px/16px Consolas,monospace;border:2px solid #163642;border-top:0;color:#122f38;text-shadow:0 0 5px #fff,1px 1px #fff;text-align:center;box-shadow:0 1px 0 #fff9;white-space:nowrap}
+#bayCredit{color:#1f3742;background:#fff9e6e0;font:500 11px var(--face);border-radius:3px;padding:5px 8px}
+#bayLic{position:absolute;inset:0;display:grid;place-items:center;background:#06152194;backdrop-filter:blur(5px)}
+#bayLic article{width:min(568px,87vw);border-radius:10px;background:#142b39;padding:25px 28px;box-shadow:0 8px 34px #06132455;font-size:14px;overflow:auto;max-height:91vh}
+#bayLic h2{margin:5px 0 14px}
+#bayLic p{color:#d3dddf;font-size:.925em;line-height:1.7;margin:.64em 0;user-select:text}
+#bayLic article>div{display:flex;gap:14px;margin-top:21px}
+.bayVisible #pause{visibility:hidden}
+@media(max-height:690px){#bayMap{--p:16px}#bayHits button{min-height:3.52em;padding:6px 8px}#bayTags{gap:4px}#bayRoute{padding-top:9px;padding-bottom:10px}}
+#bayInterior{background:#74dbc3;border:1px solid #a1ecdb;margin-top:8px;width:100%;min-height:2.78em;justify-content:center;border-radius:4px;color:#112f31;font-weight:750;font-size:.94em}
+#bayRooms{display:flex;gap:8px;align-items:stretch}
+#bayRooms[hidden]{display:none!important}
+#bayOutside{flex:0 0 33%;border:1px solid #add8d3a0;margin-top:8px;justify-content:center;border-radius:4px;font-weight:700;font-size:.94em;color:#a1ecdb;background:#18363b}
+#bayOutside:hover{background:#245156}
+#bayInterior:disabled{color:#c0c7ca;background:#38474d;border-color:#52616a}
+#bayInterior:not([hidden]):hover{background:#b1f4dc}
+#bayHits .entry span{border-color:#82e2c8;color:#7addc5}
+#bayHits .entry small{color:#aadacb}
+#bayInterior[hidden]{display:none!important}
+#bayTags{display:grid;grid-template-columns:repeat(4,1fr)}
+#bayTags button{padding:2px .42em}
+#bayTags button:last-child:not(.chosen){color:#81debf;box-shadow:inset 0 0 0 1px #81debf52}
+/* Large desktop windows retain the map's CSS-pixel pointer coordinates. */
+@media(min-width:1900px) and (min-height:980px){
+ #bayMap{--w:clamp(420px,22.2vw,544px);font-size:clamp(18px,min(1vw,1.85vh),23px)}
+ #bayPanel{--g:clamp(22px,1.14vw,30px)}
+ #bayPanel header{gap:.68em;padding-bottom:1em}
+ #bayPanel header svg{width:2.6em;height:2.6em}
+ #bayPassport{height:2.6em;padding:0 .87em}
+ #baySearch svg{left:.75em;width:1.2em;height:1.2em}
+ #bayQuery{padding:.78em 2.5em .78em 2.75em}
+ #bayTags{gap:.36em;padding-bottom:.85em}
+ #bayHits button{gap:.91em}
+ #bayActions button,#bayRooms button{min-height:3.02em}
+ #bayRoute p{margin:.7em 0 1.05em}
+ #bayTools{gap:.62em}
+ #bayTools button{height:clamp(50px,3.1vw,74px);width:clamp(50px,3.1vw,74px);font-size:1.37em}
+ #bayTools svg,#bayTools #bayCompass svg{width:1.47em;height:1.47em}
+ #bayTools #bayAll{font-size:.93em}
+ #bayLegend{height:2.8em;gap:.5em;padding:0 1em}
+ #bayBack{min-height:3em;padding:.57em 1.16em}
+ #bayCredit{font-size:.77em;padding:.48em .79em}
+ #mapMetric{height:1.65em;font-size:.83em;line-height:1.3}
+}
+
+#loading{
+ color:#fff;justify-content:flex-start;align-items:flex-end;text-align:left;
+ padding:0 8vw max(10vh,34px);backdrop-filter:none;-webkit-backdrop-filter:none;
+ background:linear-gradient(0deg,#091421f7 0%,#0b1829cb 15%,#101b301c 60%,transparent 80%),
+  linear-gradient(90deg,#0b182ab5,transparent 66%),#182536 url("./ri-yue-bei-84f20912922e8297.jpg") center 49%/cover no-repeat;
+}
+#loading>div{max-width:100%;width:clamp(310px,35vw,520px);position:relative}
+#loading .logo{margin:0 0 17px;width:48px;height:48px;color:#ffd372;filter:none}
+#loading h1{font-size:clamp(36px,4.2vw,68px);letter-spacing:.11em;font-weight:750;margin:0 0 10px;line-height:1.2}
+#loading small{color:#f5e5c5;letter-spacing:.21em;font-size:13px}
+#loading #track{width:100%;margin:clamp(22px,4vh,42px) 0 12px;background:#ffffff4a;height:3px}
+#loading #track i{transition:transform .16s linear}
+#loading p{min-height:22px;margin:0;max-width:100%;line-height:1.65;color:#fbfcfe;font-variant-numeric:tabular-nums}
+#loading #siteInfo{display:block;font:400 12px/1.55 system-ui,sans-serif;letter-spacing:.02em;color:#d2d9e2;margin:6px 0 0}
+#loading #retrySite{padding:10px 23px;margin-top:12px;background:#ffcf59;color:#131d2c;border:0;border-radius:4px;font-size:14px;font-weight:700;cursor:pointer}
+#loading #retrySite:focus-visible{outline:2px solid white;outline-offset:4px}
+#loading #viewName{position:absolute;right:7vw;bottom:max(10vh,36px);color:#e9e4da;font-size:12px;letter-spacing:.18em}
+#loading #viewName:before{content:"";display:inline-block;vertical-align:middle;width:34px;height:1px;background:#e2bd70;margin-right:14px}
+@media(max-width:780px),(max-height:500px){#loading #viewName{display:none}#loading .logo{height:34px;width:34px;margin-bottom:8px}}
+@media(max-height:390px){#loading{padding-bottom:18px}#loading #track{margin-top:18px}}
+
+</style>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="mark" viewBox="0 0 52 52">
+ <path d="M26 1 51 26 26 51 1 26Z" fill="none" stroke="currentColor" stroke-width="1.45"/>
+ <path d="M5 26 26 5 47 26M47 26 26 47 5 26" fill="none" stroke="currentColor" stroke-width=".85" opacity=".54"/>
+ <path d="m11 31 13-21v9l-7 12Zm9 0 6-10 6 10-6-2Zm8-12v-9l13 21h-6Zm-9 15 7-2 7 2-7 8Z" fill="currentColor"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+<canvas id="display" tabindex="0" aria-label="珠海第一人称漫游场景"></canvas>
+<div id="guide" hidden><svg id="heading" viewBox="0 0 40 40"><path d="M20 3L34 34 20 28 6 34Z" fill="#ffcf59"/></svg><div><strong id="guideName"></strong><em id="remaining"></em><small id="guideNext"></small></div></div>
+<div id="interface">
+ <div id="driveHUD">
+  <div id="roadCue" hidden><b id="roadDirection"></b><div><strong id="roadTurn"></strong><span id="roadInto"></span><small id="roadLeft"></small></div></div>
+  <section id="miniCluster">
+   <div id="cityDial"><canvas id="miniTown" width="432" height="432" aria-label="行车小地图"></canvas><div id="miniNorth">N</div></div>
+   <div id="streetLine"><span id="streetName"></span><small id="streetZone"></small></div>
+  </section>
+  <div id="driveInstructions"><span><kbd>W S</kbd> 加速 / 刹车</span><span><kbd>A D</kbd> 转向</span><span><kbd>Space</kbd> 手刹</span><span><kbd>E</kbd> 鸣笛</span><span><kbd>C</kbd> 视角</span><span><kbd>F4</kbd> 天气</span><span><kbd>M</kbd> 地图</span><span><kbd>J</kbd> 下车</span></div>
+  <section id="speedCluster">
+   <div class="speedCell"><div><b id="gearStage">D</b><span id="gearNow">1</span></div><strong id="velocity">0</strong><div class="speedUnits"><i id="beams">▰</i><span>km/h</span></div></div>
+   <div id="revStrip"><div></div></div><div id="tripBottom"><small id="drivingStyle">舒适</small><span id="mileage">0.00 km</span></div>
+  </section>
+ </div>
+ <div id="townNote" hidden></div>
+ <div id="lookPrompt">单击画面控制视角　·　Esc 释放鼠标</div>
+ <div id="topHudBar">
+  <button id="weatherHUD" title="切换天气氛围 (F4)" aria-label="切换天气氛围"><i id="weatherIcon">☀</i><span id="weatherName">晴朗</span></button>
+  <button id="quickBtn" title="打开快捷指南面板 (F1)" aria-label="快捷指南"><kbd>F1</kbd><span>指南</span></button>
+  <div id="clockHUD" aria-label="校园时间">
+   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+    <circle cx="12" cy="12" r="9.5"/><path id="hourHand" d="M12 12V8"/><path id="minuteHand" d="M12 12V5.5"/>
+   </svg>
+   <time id="clockTime"></time>
+  </div>
+ </div>
+ <aside id="quickDrawer" hidden aria-label="快捷指南面板">
+  <header><strong>快捷指南</strong><small>点击即用 · F1 收起</small><button id="quickClose" aria-label="关闭快捷指南">×</button></header>
+  <div class="qGroup"><small>天气与光影</small><div class="qRow"><button data-qweather="0" class="selected">☀ 晴朗</button><button data-qweather="1">≈ 海雾</button><button data-qweather="2">☂ 骤雨</button><button data-qweather="3">◐ 雨霁</button></div><div class="qRow"><button id="qLight">切换时段 <kbd>L</kbd></button><button id="qAutoWeather">动态天气：关</button></div></div>
+  <div class="qGroup"><small>探索与风物志</small><div class="qRow"><button id="qPassport">珠海风物志 <b id="qPassCount">0/20</b></button><button id="qMap">珠海地图 <kbd>M</kbd></button></div><div class="qRow"><button id="qRooms">室内导览 <kbd>I</kbd></button><button id="qInspect">建筑资料 <kbd>F3</kbd></button></div></div>
+  <div class="qGroup"><small>驾驶与街区</small><div class="qRow"><button id="qDrive">上/下车 <kbd>J</kbd></button><button id="qTraffic">城市车流 <kbd>O</kbd></button></div><div class="qRow"><button id="qPaint">换车漆 <kbd>P</kbd></button><button id="qSport">运动模式 <kbd>T</kbd></button></div></div>
+  <div class="qGroup"><small>取景与留影</small><div class="qRow"><button id="qClean">纯净画面 <kbd>U</kbd></button><button id="qShot" title="按住 Shift 点击，或按 Shift + K 进行超清留影">留影 <kbd>⇧ K 超清</kbd></button></div></div>
+ </aside>
+ <button id="inspect" hidden><kbd>E</kbd><span id="tip"></span></button>
+ <section id="welcome" aria-label="漫游起点">
+  <span>珠海漫游</span><h2>望月山下</h2><p>珠海市第二中学 · 人民东路</p>
+ </section>
+ <div id="keys" aria-label="快捷操作">
+  <button id="play">步行进入<svg><use href="#arrow"/></svg></button>
+  <button id="startDrive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3 10l7 1m4 0 7-1m-9 4.5V21"/></svg>开车逛珠海 <kbd>J</kbd></button>
+  <button id="startMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15m8-12v15"/></svg>珠海地图 <kbd>M</kbd></button>
+  <div id="bindingsBar">
+   <span><kbd>WASD</kbd>移动</span><span><kbd>Shift</kbd>冲刺</span><span><kbd>Space</kbd>跳跃</span><span><kbd>M</kbd>珠海地图</span><span class="driveHint"><kbd>J</kbd>上车</span><span><kbd>K</kbd>留影</span><span><kbd>F1</kbd>指南</span>
+  </div>
+  <div id="touch" hidden><div id="stick"><i></i></div><button id="touchMenu">菜单</button><button id="touchJump">跳跃</button></div>
+  <div id="firstSteps"><span><kbd>WASD</kbd>移动</span><span><kbd id="lookKey">左键拖动</kbd>环视</span><span><kbd>Esc</kbd>菜单</span></div>
+  <output id="stats" hidden></output>
+ </div>
+</div>
+<section id="pause" hidden>
+ <div class="sheet">
+  <header><svg class="logo"><use href="#mark"/></svg><div><h1>望月山下</h1><small>ZHUHAI &nbsp; / &nbsp; 珠海漫游</small></div>
+  <button id="resume" class="yellow">继续漫游<svg><use href="#arrow"/></svg></button></header>
+  <nav><button data-section="game" class="active">漫游</button><button data-section="map">珠海地图</button><button data-section="settings">设置</button><button data-section="help">操作</button></nav>
+  <div id="game" class="section">
+   <div class="quote">珠海漫游　/　当前位置</div>
+   <h2 id="pauseName">人民东路校门</h2>
+   <div class="record"><span>已漫游<b id="resultTime">00:00</b></span></div>
+   <button id="driveMenu" class="row primary"><span><b id="driveTitle">开车逛珠海</b><small id="driveDesc">从人民东路出发，沿海岸自由驾驶</small></span><kbd>J</kbd></button>
+   <button id="roadMenu" class="row"><span>珠海地图<small>搜索地点、步行传送或规划驾车路线</small></span><kbd>M</kbd></button>
+   <button id="passportMenu" class="row primary"><span>珠海风物志<small id="passportSummary">探索 20 处校园与珠海地标，按 K 实景留影</small></span><kbd id="passportBadge">0/20</kbd></button>
+   <button id="carReset" class="row"><span>车辆复位</span><kbd>R</kbd></button>
+   <button id="restore" class="row"><span>复原场景<small>恢复树木、玻璃与石面</small></span><kbd>R</kbd></button>
+   <button id="return" class="row"><span id="returnText">步行去北大门</span><kbd>Home</kbd></button>
+   <button id="revert" class="row"><span>撤销上一次互动</span><kbd>Ctrl Z</kbd></button>
+  </div>
+  <div id="settings" class="section" hidden>
+   <label class="switch daySwitch">自动昼夜<small>24 倍速 · 现实 1 小时为一天</small><input id="autoDay" type="checkbox"></label>
+   <label class="range">校园时间<input type="range" id="dayTime" min="0" max="1439" step="1"><output id="dayReadout" for="dayTime"></output></label>
+   <h3>固定时段<small>按 L 或点选时段会暂停自动昼夜</small></h3>
+   <div id="lights" class="choice" role="group" aria-label="固定时段"></div>
+   <h3>天气氛围<small>按 F4 循环切换，骤雨含 3D 雨幕与路面雨纹</small></h3>
+   <div id="weathers" class="choice" role="group" aria-label="天气氛围"></div>
+   <label class="switch daySwitch">动态天气流转<small>晴朗、海雾、骤雨与雨霁自然交替</small><input id="autoWeather" type="checkbox"></label>
+   <h3>渲染画质</h3><div class="choice" id="quality"><button data-quality="-1">自动</button><button data-quality="0">流畅</button><button data-quality="1">均衡</button><button data-quality="2">精细</button><button data-quality="3">超清</button></div>
+   <label class="range">总音量<input type="range" id="volume" min="0" max="100" value="82"><output>82</output></label>
+   <label class="switch daySwitch">保持鼠标自由<small>左键拖动或按方向键环视</small><input type="checkbox" id="freeCursor"></label>
+   <label class="range">鼠标灵敏度<input type="range" id="sensitivity" min="20" max="220" value="100"><output>100</output></label>
+   <label class="range">视野宽度<input type="range" id="angle" min="26" max="85" value="62"><output>62</output></label>
+   <label class="range">动态幅度<input type="range" id="motion" min="0" max="100" value="80"><output>80</output></label>
+   <label class="switch">在底栏显示帧率和分辨率<input id="showStats" type="checkbox"></label>
+   <button class="row" id="defaults"><span>恢复默认设置<small>重设画质、视野、音量和操作偏好</small></span><svg><use href="#arrow"/></svg></button>
+   <button class="row" id="full"><span>全屏显示</span><kbd>F</kbd></button>
+   <button class="row" id="snapshot"><span>截图 · 超清留影</span><kbd>K / Shift + K</kbd></button>
+   <button class="row" id="export"><span>导出完整静态模型</span><kbd>GLB</kbd></button>
+  </div>
+  <div id="help" class="section" hidden>
+   <h3>漫游指南</h3>
+   <p>按住鼠标左键拖动环视。按 M 打开珠海地图，搜索地点并选「步行传送」。到了目的地，按 I 浏览室内，或按 J 上车。按 K 留影，收进「珠海风物志」。</p>
+   <dl id="bindings"></dl>
+   <p>靠近树干、玻璃或石面，看到提示后按 E 互动。按 Ctrl + Z 撤销，按 R 复原场景。</p>
+   <p>默认保持鼠标自由。关闭此选项后，单击画面可随鼠标转向，按 Esc 释放。离开窗口时漫游自动暂停。</p>
+  </div>
+  <footer><span>望月山下　 /　珠海漫游</span><span>6.7.1　·　分享版</span></footer>
+ </div>
+</section>
+<div id="loading"><div><svg class="logo"><use href="#mark"/></svg><h1>望月山下</h1><small>ZHUHAI　 /　珠海漫游</small><div id="track"><i></i></div><p id="progress" role="status">正在准备场景</p>
+<span id="siteInfo">首次加载约 73 MB，建议使用 Wi-Fi</span>
+<button id="retrySite" type="button" hidden>继续下载</button>
+<noscript>请在浏览器中开启 JavaScript 后重新加载。</noscript>
+</div><span id="viewName">珠海大剧院　·　野狸岛</span></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<template id="licenses">Three.js r180 https://github.com/mrdoob/three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Rapier 3D compatibility package 0.18.2 https://github.com/dimforge/rapier.js
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "{}"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+Build tool esbuild 0.25.11 https://github.com/evanw/esbuild
+MIT License
+
+Copyright (c) 2020 Evan Wallace
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+环境与材质
+
+The following HDRI and PBR image assets from Poly Haven are provided under CC0.
+https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/a/mossy_rock
+https://polyhaven.com/a/aerial_grass_rock
+https://polyhaven.com/a/bark_brown_01
+https://polyhaven.com/a/weathered_brown_planks
+
+实景资料仅供造型参考，参考页提供原出处链接。游戏中的音效由 Web Audio 实时生成。
+
+城市数据与模型许可
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+Map data extracted from the Geofabrik Guangdong snapshot of 2026-12-15
+https://download.geofabrik.de/asia/china/guangdong.html
+The derivative geographic database is available under the Open Data Commons Open Database License 1.0 (ODbL).
+https://opendatacommons.org/licenses/odbl/1-0/
+The game's city map includes an offline export of the derivative database with a self-contained format description.
+
+CBMF v2 by Yue Zheng, Xucai Zhang, Geng Liu, Yangzi Che, Youli Zeng, Yan Yi, Caigang Zhuang and Xiaoping Liu
+https://doi.org/10.5281/zenodo.18595960
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Height information in CBMF uses 3D-gloBFP, https://doi.org/10.5281/zenodo.11397014
+CMAB v5 by Yecheng Zhang, Huimin Zhao and Ying Long. Mendeley Data.
+https://doi.org/10.17632/b4t2wxhn2y.5
+CNBH-10 m (2020) by Wanben Wu. Zenodo.
+https://doi.org/10.5281/zenodo.7923866
+Both datasets CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+Geometry alignment, clipping, label matching, height estimation and style classification performed for this project.
+Contains modified Copernicus Sentinel data 2025, 2026.
+Sentinel-2 L2A COGs via Earth Search. Approximate colour and ground cover indicators extracted from two dates.
+https://registry.opendata.aws/sentinel-2-l2a-cogs/
+SRTM data courtesy of the U.S. Geological Survey via Terrain Tiles
+https://registry.opendata.aws/terrain-tiles/
+
+原始资料经范围裁剪、投影、局部对齐、几何简化、路网匹配、高度平滑、属性估计、分区编码与美术处理。公开地名与站名用于游戏地理标注。车模、地标、普通建筑立面及店铺图案在游戏内生成。数据来源方与本游戏无赞助或隶属关系。
+在游戏里按 Y 打开珠海地图，点右下角「数据来源」再选「导出城市数据」可取出整合数据库和格式说明。
+
+地标造型与建筑概况参考
+日月贝的钢结构与穿孔铝板　https://www.sznews.com/news/content/2021-03/24/content_24072945.htm
+珠海大剧院实景　https://marshallday.com/projects/zhuhai-opera-house
+两馆展览层数与立面构造　https://www.gmp.de/cn/news/41/press/9292/new-culture-building-for-the-city-zhuhai-museum
+珠海站站房外观　https://you.ctrip.com/traffic/zhuhai27/h22851963.html
+珠海渔女　https://www.zhxz.gov.cn/wlxz/tsjd/content/post_3590048.html
+珠海渔女形态　https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3774353.html
+渔女正面参考　https://commons.wikimedia.org/wiki/File:Fisher_Girl_Statue.jpg
+金湾市民艺术中心建筑形态　https://www.cnhuafag.com/news/show-10325.html
+金湾屋盖、四馆与中庭　https://www.zha.com/projects/architecture/zhuhai-jinwan-civic-art-centre
+金湾屋盖与支撑体系　https://damassets.autodesk.net/content/dam/autodesk/www/apac/zh-cn/campaigns/bim-award-cases/a14-forward-reverse-bim-solution.pdf
+华发喜来登酒店退台与夜景　https://www.zhuhaicec.com/home/api/dowload_file.html?id=267#page=28
+华发喜来登酒店外观　https://www.marriott.com.cn/hotels/zuhzs-sheraton-zhuhai-hotel/photos/
+十字门会展中心与飘带连廊　https://10design.co/zh/project/zhuhai-international-convention-centre
+九洲城　https://www.sohu.com/a/126336384_401371
+金台寺　https://www.sohu.com/a/131196163_401367
+城轨珠海站换乘实景　https://pub-zhtb.hizh.cn/s/202403/14/AP65f2f026e4b0e0005dd7e86b.html
+珠海站北侧雨棚及连廊改造批复　https://fgj.zhuhai.gov.cn/zwfw/xmspjg/content/post_3874246.html
+大桥三处航道桥总平面及主跨　https://www.hzmb.gov.hk/sc/info/users%27%20guide%20for%20HZMB_sc.pdf
+九洲及青州桥塔　https://www.thepaper.cn/newsDetail_forward_8579134
+青州桥结形撑　https://www.chinaasc.org.cn/news/107645.html
+江海海豚塔　https://www.zlb.gov.cn/2016-06/06/m_129043438.htm
+淇澳大桥　https://www.cbridge.com.cn/newsinfo/6071113.html
+海韵城轮廓　https://www.openstreetmap.org/relation/11025322
+海韵城楼层　https://job.bitzh.edu.cn/web/Index/company-info?id=62230
+海韵城照明　https://www.shonelighting.com/zh-cn/hi-city.html
+得月舫楼体与经营史　https://mjs.um.edu.my/index.php/JCLC/article/download/77511/20964#page=157
+得月舫历史外观　https://www.jzzp.com/About/notice/32_959.html
+得月舫及引桥轮廓　https://www.openstreetmap.org/way/163223430　https://www.openstreetmap.org/way/831222083
+拱北口岸广场　https://www.xkb.com.cn/articleDetail/320078
+珠海中心三角平面　https://www.zhuhai.gov.cn/xw/ztjj/zhszdlyxxgkzl/gyqyxxgk/qyjjyxqk/content/post_2738216.html
+横琴国际金融中心　https://www.aedas.com/sc/project/hengqin-international-financial-center/
+拱北口岸联检楼　https://www.jshj.cn/hjfgsyz/newsview/10009
+珠海市体育中心主场　https://zh.bendibao.com/news/202084/54123.shtm
+日月贝　https://www.zhxz.gov.cn/wlxz/tsjd/content/post_3590056.html
+珠海博物馆与规划展览馆　https://www.gmp.de/cn/projects/683/zhuhai-city-museum
+金湾华发商都　https://10design.co/zh/project/jinwan-mall
+南屏华发商都　https://www.cnhuafas.com/product/details?coId=213&amp;newsId=721&amp;routeKey=%2Fproduct%2Fbusiness
+长隆飞船乐园　https://www.chimelong.com/group/about/
+湾仔沙店与扬名广场店历史楼层参考　https://www.sohu.com/a/416303769_120093877
+扬名广场外观参考　https://www.exmoo.com/article/71507.html
+鲸鲨馆　https://www.chimelong.com/zh/oceankingdom/exhibition/2324.html
+珠海博物馆展览　https://www.zhmuseum.org.cn/zhanlan/changInfo?id=24
+中山大学海琴二号　https://www.sysu.edu.cn/news/info/2161/495081.htm
+海泉湾帆酒店　https://www.ctg.cn/article/18929
+横琴总部大厦　https://architizer.com/projects/zhuhai-hengqin-headquarters-complex-phase-ii/
+方达成大厦　https://www.gooood.cn/zhuhai-hengqin-fang-da-cheng-tower-by-aube.htm
+港珠澳大桥　https://www.gdhmo.gov.cn/kjjcssjs/content/post_73322.html
+
+Additional public domain materials, 6.6.0
+Poly Haven • CC0 • https://polyhaven.com/license
+https://polyhaven.com/a/concrete_pavement  (albedo, OpenGL normal)
+https://polyhaven.com/a/painted_plaster_wall  (albedo)
+https://polyhaven.com/a/grey_tiles  (albedo)
+https://polyhaven.com/a/island_tree_03  (leaf albedo and cutout mask only)
+https://polyhaven.com/a/wood_table_001  (finished wood)
+https://polyhaven.com/a/rough_linen  (fabric)
+https://polyhaven.com/a/marble_01  (polished stone)
+
+6.6.0 海岛和公共设施造型参考
+省级文保规划《广东省文物保护单位蚊尾洲灯塔保护规划（2023—2035年）》规划图纸 1、3、7、8、9
+https://upload.wikimedia.org/wikipedia/commons/e/e7/%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E8%9A%8A%E5%B0%BE%E6%B4%B2%E7%81%AF%E5%A1%94%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92%EF%BC%882023-2035%E5%B9%B4%EF%BC%89.pdf
+珠海特区报《桂山老灯塔绽放新魅力》
+https://gdxk.southcn.com/zh/xwbd/content/post_685197.html
+桂山岛防波堤灯塔
+https://k.sina.cn/article_5787187353_158f178990200218no.html
+珠海水控集团 刊物第 21 页
+https://www.zhuhai-water.com.cn/Upload/main/ContentManage/Article/File/2021/04/02/202104021658153769.pdf#page=23
+香山云道沿线服务设施
+https://static.nfnews.com/content/202512/16/c11998546.html
+上述建筑与设施为程序建模。岛形根据总平面比例尺绘制，局部等高线之间的起伏、构件、遗迹、灯色与点位为近似表达。
+
+6.7.0  望月山下 · 二中与珠海体育中心
+感谢 ZH2 Odyssey（二中奥德赛）公开的校园漫游和校区资料。本作将场地轮廓、相对位置、设施线索与玩家照片及说明、其他公开实景分开比对，使用自身的程序模型、材质、导航和交互。未引入该项目的角色、代码、建筑资源或贴图。两款作品均为非官方项目。
+https://cbddl00.github.io/erzhong-manyou/
+https://github.com/CBDDL00/erzhong-manyou/blob/main/NOTICE.md
+https://github.com/CBDDL00/erzhong-manyou/blob/main/data/map.json
+校区地理数据参考 © OpenStreetMap contributors，Open Database License 1.0
+https://www.openstreetmap.org/way/490471948
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+校史、场地、风雨长廊、运动项目与校内生活记录
+https://www.zhuhai.gov.cn/zw/ggqsydw/jy/content/post_3444024.html
+https://static.nfnews.com/content/202012/08/c4403008.html
+https://pub-zhtb.hizh.cn/s/202401/30/AP65b8dc03e4b0e0005dcb0aa0.html
+https://pc.nfnews.com/5212/3506414.html
+https://www.sohu.com/a/627509817_100116740
+https://www.sohu.com/a/333975498_771787
+https://www.sohu.com/a/317148485_401391
+https://www.musiceol.com/news/html/2013-3/20133261617339340035.html
+https://static.nfnews.com/content/202007/22/c3798415.html?enterColumnId=37408
+
+盛和苑与市体育中心形态核对
+https://mfang.58.com/zh/xinfang/xq100390457/
+https://news.lianjia.com/zh/xiaoqu/6320026304707569.html
+https://pub-zhtb.hizh.cn/a/202308/24/AP64e75f64e4b0a28844f934d9.html
+https://commons.wikimedia.org/wiki/File:Zhuhai_Sports_Center2021.jpg
+https://www.nfty.com.cn/index.php?a=index&amp;aid=3579&amp;c=View&amp;m=home
+https://www.iamyx.com/venues/view.jsf?venues=1776777
+https://ep.ycwb.com/epaper/gdjs/h5/html5/2024-04/12/content_1168_640045.htm
+资料年份有差异。建筑与地貌为手工和程序建模，局部朝向、尺寸、内装、灯光、看台、动线及展陈为推绘。仅供游戏漫游，不作为实地测绘或导航依据。校门设备按玩家描述制作，识别与检测仅在游戏中模拟。
+
+</template>
+<script>/* The site is built from the audited standalone game. Paths stay relative to the project URL. */
+(async function launch(bundle){
+ const host=document.querySelector('#loading'),status=document.querySelector('#progress'),bar=document.querySelector('#track i')
+ const retry=document.querySelector('#retrySite'),info=document.querySelector('#siteInfo')
+ const game=bundle.game,bank=new Map(),ledger=new Map()
+ const sec=window.isSecureContext&&!!crypto.subtle
+ const addr=name=>new URL(name,document.baseURI)
+ let total=0,completed=0,mode='loading'
+ const pending=[]
+ for(const part of bundle.files){
+  total+=part.size
+  bank.set(part.key,new Uint8Array(part.size))
+  let offset=0
+  for(const file of part.parts){
+   pending.push({...file,key:part.key,offset})
+   offset+=file.size
+  }
+ }
+ const mb=n=>(n/1000000).toFixed(1)
+ const display=()=>{
+  if(mode!=='loading')return
+  let loaded=completed
+  for(const n of ledger.values())loaded+=n
+  const p=Math.min(1,loaded/total)
+  bar.style.transform='scaleX('+(.65*p)+')'
+  status.textContent=(pending.length?'正在读取场景':'正在载入程序')+'　'+mb(loaded)+' / '+mb(total)+' MB'
+ }
+ const stop=(message,action)=>{
+  mode='error'
+  status.textContent=message
+  if(action){
+   retry.hidden=false
+   retry.onclick=()=>{retry.hidden=true;action()}
+  }else info.hidden=true
+ }
+ if(location.protocol==='file:'){
+  stop('网页版需要通过网址打开。离线游玩请打开单文件分享版。')
+  return
+ }
+ if(!window.WebGL2RenderingContext){
+  stop('此浏览器不支持 WebGL 2，请使用支持图形加速的浏览器。')
+  return
+ }
+ // Only keep validated binary data from this project. Private browsing or low storage may disable Cache Storage.
+ let store=null
+ if(sec)try{store=await caches.open('moon-roam-data:'+addr('.').pathname)}catch{}
+ const current=new Set(pending.map(f=>addr(f.path).href))
+ async function trimOldParts(){
+  if(!store)return
+  try{
+   for(const item of await store.keys()){
+    if(item.url.startsWith(addr('.').href)&&/-[0-9a-f]{16}\.bin$/.test(item.url)&&!current.has(item.url))await store.delete(item)
+   }
+  }catch{}
+ }
+ const wait=ms=>new Promise(done=>setTimeout(done,ms))
+ const digestHex=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+ async function pull(file,attempt){
+  const signal=new AbortController()
+  let timer=0,cursor=0
+  const deadline=()=>{clearTimeout(timer);timer=setTimeout(()=>signal.abort(),35000)}
+  const dst=bank.get(file.key).subarray(file.offset,file.offset+file.size)
+  const append=value=>{
+   if(cursor+value.length>dst.length)throw Error('文件过大')
+   dst.set(value,cursor);cursor+=value.length;ledger.set(file,cursor);deadline()
+  }
+  try{
+   deadline()
+   const url=addr(file.path).href
+   let cached
+   if(store&&!attempt)try{cached=await store.match(url)}catch{}
+   const r=cached||await fetch(url,{cache:attempt?'reload':'default',signal:signal.signal,credentials:'omit'})
+   if(!r.ok)throw Error('HTTP '+r.status)
+   if(r.body&&r.body.getReader){
+    const input=r.body.getReader()
+    while(true){
+     const {value,done}=await input.read()
+     if(done)break
+     append(value)
+    }
+   }else append(new Uint8Array(await r.arrayBuffer()))
+   if(cursor!==file.size||sec&&await digestHex(dst)!==file.sha)throw Error('资源校验失败')
+   clearTimeout(timer)
+   if(store&&!cached)try{await store.put(url,new Response(dst))}catch{}
+   completed+=file.size
+   file.ok=true
+  }finally{
+   clearTimeout(timer);ledger.delete(file)
+   if(!file.ok)signal.abort()
+  }
+ }
+ async function fetchRemaining(){
+  mode='loading'
+  const update=setInterval(display,110)
+  display()
+  let next=0,failed=false
+  const queue=pending.filter(v=>!v.ok)
+  async function worker(){
+   while(next<queue.length&&!failed){
+    const file=queue[next++]
+    const refresh=!!file.tried
+    file.tried=true
+    for(let attempt=0;attempt<3;attempt++){
+     try{await pull(file,attempt||refresh);break}
+     catch(error){
+      if(!navigator.onLine||attempt===2){failed=true;break}
+      await wait(500*(attempt+1))
+     }
+    }
+   }
+  }
+  try{
+   await Promise.all(Array.from({length:4},worker))
+  }finally{clearInterval(update)}
+  if(failed){
+   stop('下载中断，已保留 '+mb(completed)+' MB。请检查网络后继续。',fetchRemaining)
+   return
+  }
+  void trimOldParts()
+  pending.length=0
+  display()
+  globalThis.__moonAssets=bank
+  loadProgram()
+ }
+ function loadProgram(){
+  mode='starting'
+  info.hidden=true
+  status.textContent='正在启动珠海漫游'
+  const program=document.createElement('script')
+  program.src=addr(game.path)
+  program.integrity=game.integrity
+  program.onerror=()=>{
+   program.remove()
+   stop('程序载入失败，请检查网络后重试。',loadProgram)
+  }
+  program.onload=()=>{
+   if(!window.ready){
+    const wake=new MutationObserver(()=>{
+     if(host.hidden){mode='ready';wake.disconnect()}
+     else if(status.textContent.startsWith('场景载入失败')){
+      wake.disconnect()
+      retry.textContent='重新加载'
+      stop('场景载入失败，请开启图形加速并使用支持 WebGL 2 的浏览器。',()=>location.reload())
+     }
+    })
+    wake.observe(host,{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true})
+   }
+  }
+  document.head.appendChild(program)
+ }
+ await fetchRemaining()
+})({"game":{"path":"roam-37160ace0a8e95be.js","integrity":"sha384-X9Sm3kRuamD4Gi4PLxPzsXWCZzXHVvD71ou5PbKz++apoUrFT1jLqHnrMyRfPAoP","size":5211577},"files":[{"key":"zhland","size":13596586,"parts":[{"path":"zhland-1-33c5f4725e36a8de.bin","size":3145728,"sha":"33c5f4725e36a8de115427b9fede2f968938c2f1c535c338045dc7b06e04fa55"},{"path":"zhland-2-d1d5ca72f8a80578.bin","size":3145728,"sha":"d1d5ca72f8a805782c1934778ac4c6f43928447953d555dd910d4643ecaeaea5"},{"path":"zhland-3-83bc252d585d719c.bin","size":3145728,"sha":"83bc252d585d719c1f5b3ad5de116e82b197d78c77605630bd51e1aed628d67f"},{"path":"zhland-4-55e1e2aff30cfd74.bin","size":3145728,"sha":"55e1e2aff30cfd7432c2de981edc6e52501e0bae54a73051db897743156824ec"},{"path":"zhland-5-d9d59b1e2682567a.bin","size":1013674,"sha":"d9d59b1e2682567abbae00f1a77b429f18164545c1e51fa0701653fbcdc5fafd"}]},{"key":"zhblocks","size":6036770,"parts":[{"path":"zhblocks-1-2b8672e1cddf19c1.bin","size":3145728,"sha":"2b8672e1cddf19c10d0e0a17d0654f02cff7286cbb23bbdec2bc04f8176092b4"},{"path":"zhblocks-2-4017668f0b18b6ef.bin","size":2891042,"sha":"4017668f0b18b6ef89894af564a91cec5dd4fd12507d7c7863118a7ef57e95ee"}]},{"key":"zhroads","size":2789145,"parts":[{"path":"zhroads-1-3849cfbbe7e0d266.bin","size":2789145,"sha":"3849cfbbe7e0d2663125b19037b0f0cab3261d1909f79e806043a394311e0ace"}]},{"key":"zhbay","size":768724,"parts":[{"path":"zhbay-1-9912c7bb99ea8691.bin","size":768724,"sha":"9912c7bb99ea86914d4631b00a81436c892c0128189c21e8e118eb61135f16cc"}]},{"key":"overview","size":798524,"parts":[{"path":"overview-1-9acba7f04571c2f6.bin","size":798524,"sha":"9acba7f04571c2f66cc42dde85c0ab863e1cf79c884f686229556f3e058a98d5"}]},{"key":"streetSheets","size":10203886,"parts":[{"path":"streetsheets-1-d0ba01e619734a8c.bin","size":3145728,"sha":"d0ba01e619734a8c46fa1caa729ecadd56d34de8f8454ae9fb2337206a5949de"},{"path":"streetsheets-2-0aa770f98b31febf.bin","size":3145728,"sha":"0aa770f98b31febf8bb84a430cb59ced7186101c2a655435e4677157d7c42139"},{"path":"streetsheets-3-cb290fdc12e30932.bin","size":3145728,"sha":"cb290fdc12e30932c5756ade56736a7cc37d40e3bff61e354b95536826808507"},{"path":"streetsheets-4-40721d73e0b888e5.bin","size":766702,"sha":"40721d73e0b888e5506b010b493e4c0b049ba81a4d5abacd694680820c5259e5"}]},{"key":"joinery","size":215573,"parts":[{"path":"joinery-1-460dd08d240f4a1f.bin","size":215573,"sha":"460dd08d240f4a1f02982415048c3c5c200f385db212da18dc7e2df68bf4d0be"}]},{"key":"upholstery","size":835801,"parts":[{"path":"upholstery-1-04897d7611d7390d.bin","size":835801,"sha":"04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57"}]},{"key":"marble","size":305029,"parts":[{"path":"marble-1-b10dabea976d68ba.bin","size":305029,"sha":"b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229"}]},{"key":"paver","size":926197,"parts":[{"path":"paver-1-70d3ff969a7421c7.bin","size":926197,"sha":"70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4"}]},{"key":"paverN","size":1184345,"parts":[{"path":"pavern-1-a5009e409ff0f7b2.bin","size":1184345,"sha":"a5009e409ff0f7b2d19e1316fe5e2b2b4f28e4a6b79990a664be69d4e8a0e690"}]},{"key":"plaster","size":686726,"parts":[{"path":"plaster-1-440310f05af089f2.bin","size":686726,"sha":"440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c"}]},{"key":"stoneTile","size":504333,"parts":[{"path":"stonetile-1-17369bca024842b4.bin","size":504333,"sha":"17369bca024842b44c25b57fa943ea7d676994245d1f029ef6b481c1d3bf8ae3"}]},{"key":"laurel","size":191886,"parts":[{"path":"laurel-1-f56d762a15077547.bin","size":191886,"sha":"f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8"}]},{"key":"laurelMask","size":84228,"parts":[{"path":"laurelmask-1-554272801b722756.bin","size":84228,"sha":"554272801b722756a02a32530ea12bae1a2a46fb72c1d294cd2751817ae5ea95"}]},{"key":"sky","size":13480970,"parts":[{"path":"sky-1-5301b675edc3921e.bin","size":3145728,"sha":"5301b675edc3921e0ca280daef82197ba1bd02ced6ddb94021342f944487b980"},{"path":"sky-2-224a79dc81a54b91.bin","size":3145728,"sha":"224a79dc81a54b911a3ff642292ce47cd190d38acf79f1ad48b752e3dda39a5c"},{"path":"sky-3-4ca1329304c3d282.bin","size":3145728,"sha":"4ca1329304c3d282a8640aca42895b8d9c86a65d4c23e71cfc88ec7a27d91fb3"},{"path":"sky-4-7435bb21600ab5eb.bin","size":3145728,"sha":"7435bb21600ab5eba5beba93f9b10a609408864426cf2936343d28db4175e268"},{"path":"sky-5-31951793fb70627f.bin","size":898058,"sha":"31951793fb70627f0d2afd9814bb81c2ef203388d24b2db4f82194bd9bf43067"}]},{"key":"road","size":3075676,"parts":[{"path":"road-1-28f5ba8690553f19.bin","size":3075676,"sha":"28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c"}]},{"key":"rough","size":296770,"parts":[{"path":"rough-1-56bd8e591a3db579.bin","size":296770,"sha":"56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf"}]},{"key":"roadN","size":4943950,"parts":[{"path":"roadn-1-4de44087054ed1b9.bin","size":3145728,"sha":"4de44087054ed1b91b9eccabe8da2f66f635bd2ba8625ebca69b27b2fb0a7ab7"},{"path":"roadn-2-d61572205084ddf8.bin","size":1798222,"sha":"d61572205084ddf8bf2b3cd4ccc285493d0cbbf1b04295b18b3e522187c32cc7"}]},{"key":"wall","size":3310792,"parts":[{"path":"wall-1-0148bfdc929e83f9.bin","size":3145728,"sha":"0148bfdc929e83f99387f5461867053242823d3ba92b61ae68d4f39067e68def"},{"path":"wall-2-8f9dc9d62fdec462.bin","size":165064,"sha":"8f9dc9d62fdec4621ad504f057b612c1a74a9945de3907515b8f514dc00f7670"}]},{"key":"wallN","size":192757,"parts":[{"path":"walln-1-fcda391b57a816d6.bin","size":192757,"sha":"fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61"}]},{"key":"wallR","size":318550,"parts":[{"path":"wallr-1-c7f026a611b78599.bin","size":318550,"sha":"c7f026a611b7859903c61ec7fd4574944157223e9e7796413dd6e2a66eaeac7a"}]},{"key":"rock","size":1124438,"parts":[{"path":"rock-1-4dbf37f1b0465c9c.bin","size":1124438,"sha":"4dbf37f1b0465c9c8914213163923be159716f5b97fb6946437b6c5e143ef540"}]},{"key":"grass","size":666655,"parts":[{"path":"grass-1-57b8041bfe0d0f01.bin","size":666655,"sha":"57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d"}]},{"key":"bark","size":729893,"parts":[{"path":"bark-1-4213441aebcb72b9.bin","size":729893,"sha":"4213441aebcb72b9911f5a860e9ce74a61a8f6ce3b9c23d1f204173e7e7f6066"}]},{"key":"wood","size":226049,"parts":[{"path":"wood-1-94833feda44e025a.bin","size":226049,"sha":"94833feda44e025a9139f7b5723ea84e4f0258d3b54939a79e1013c133085e29"}]}]});
+</script>
+</body></html>
