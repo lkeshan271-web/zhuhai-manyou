@@ -1,0 +1,395 @@
+Three.js r180 https://github.com/mrdoob/three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Rapier 3D compatibility package 0.18.2 https://github.com/dimforge/rapier.js
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "{}"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+Build tool esbuild 0.25.11 https://github.com/evanw/esbuild
+MIT License
+
+Copyright (c) 2020 Evan Wallace
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+环境与材质
+
+The following HDRI and PBR image assets from Poly Haven are provided under CC0.
+https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/a/mossy_rock
+https://polyhaven.com/a/aerial_grass_rock
+https://polyhaven.com/a/bark_brown_01
+https://polyhaven.com/a/weathered_brown_planks
+
+实景资料仅供造型参考，参考页提供原出处链接。游戏中的音效由 Web Audio 实时生成。
+
+城市数据与模型许可
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+Map data extracted from the Geofabrik Guangdong snapshot of 2026-12-15
+https://download.geofabrik.de/asia/china/guangdong.html
+The derivative geographic database is available under the Open Data Commons Open Database License 1.0 (ODbL).
+https://opendatacommons.org/licenses/odbl/1-0/
+The game's city map includes an offline export of the derivative database with a self-contained format description.
+
+CBMF v2 by Yue Zheng, Xucai Zhang, Geng Liu, Yangzi Che, Youli Zeng, Yan Yi, Caigang Zhuang and Xiaoping Liu
+https://doi.org/10.5281/zenodo.18595960
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Height information in CBMF uses 3D-gloBFP, https://doi.org/10.5281/zenodo.11397014
+CMAB v5 by Yecheng Zhang, Huimin Zhao and Ying Long. Mendeley Data.
+https://doi.org/10.17632/b4t2wxhn2y.5
+CNBH-10 m (2020) by Wanben Wu. Zenodo.
+https://doi.org/10.5281/zenodo.7923866
+Both datasets CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+Geometry alignment, clipping, label matching, height estimation and style classification performed for this project.
+Contains modified Copernicus Sentinel data 2025, 2026.
+Sentinel-2 L2A COGs via Earth Search. Approximate colour and ground cover indicators extracted from two dates.
+https://registry.opendata.aws/sentinel-2-l2a-cogs/
+SRTM data courtesy of the U.S. Geological Survey via Terrain Tiles
+https://registry.opendata.aws/terrain-tiles/
+
+原始资料经范围裁剪、投影、局部对齐、几何简化、路网匹配、高度平滑、属性估计、分区编码与美术处理。公开地名与站名用于游戏地理标注。车模、地标、普通建筑立面及店铺图案在游戏内生成。数据来源方与本游戏无赞助或隶属关系。
+在游戏里按 Y 打开珠海地图，点右下角「数据来源」再选「导出城市数据」可取出整合数据库和格式说明。
+
+地标造型与建筑概况参考
+日月贝的钢结构与穿孔铝板　https://www.sznews.com/news/content/2021-03/24/content_24072945.htm
+珠海大剧院实景　https://marshallday.com/projects/zhuhai-opera-house
+两馆展览层数与立面构造　https://www.gmp.de/cn/news/41/press/9292/new-culture-building-for-the-city-zhuhai-museum
+珠海站站房外观　https://you.ctrip.com/traffic/zhuhai27/h22851963.html
+珠海渔女　https://www.zhxz.gov.cn/wlxz/tsjd/content/post_3590048.html
+珠海渔女形态　https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3774353.html
+渔女正面参考　https://commons.wikimedia.org/wiki/File:Fisher_Girl_Statue.jpg
+金湾市民艺术中心建筑形态　https://www.cnhuafag.com/news/show-10325.html
+金湾屋盖、四馆与中庭　https://www.zha.com/projects/architecture/zhuhai-jinwan-civic-art-centre
+金湾屋盖与支撑体系　https://damassets.autodesk.net/content/dam/autodesk/www/apac/zh-cn/campaigns/bim-award-cases/a14-forward-reverse-bim-solution.pdf
+华发喜来登酒店退台与夜景　https://www.zhuhaicec.com/home/api/dowload_file.html?id=267#page=28
+华发喜来登酒店外观　https://www.marriott.com.cn/hotels/zuhzs-sheraton-zhuhai-hotel/photos/
+十字门会展中心与飘带连廊　https://10design.co/zh/project/zhuhai-international-convention-centre
+九洲城　https://www.sohu.com/a/126336384_401371
+金台寺　https://www.sohu.com/a/131196163_401367
+城轨珠海站换乘实景　https://pub-zhtb.hizh.cn/s/202403/14/AP65f2f026e4b0e0005dd7e86b.html
+珠海站北侧雨棚及连廊改造批复　https://fgj.zhuhai.gov.cn/zwfw/xmspjg/content/post_3874246.html
+大桥三处航道桥总平面及主跨　https://www.hzmb.gov.hk/sc/info/users%27%20guide%20for%20HZMB_sc.pdf
+九洲及青州桥塔　https://www.thepaper.cn/newsDetail_forward_8579134
+青州桥结形撑　https://www.chinaasc.org.cn/news/107645.html
+江海海豚塔　https://www.zlb.gov.cn/2016-06/06/m_129043438.htm
+淇澳大桥　https://www.cbridge.com.cn/newsinfo/6071113.html
+海韵城轮廓　https://www.openstreetmap.org/relation/11025322
+海韵城楼层　https://job.bitzh.edu.cn/web/Index/company-info?id=62230
+海韵城照明　https://www.shonelighting.com/zh-cn/hi-city.html
+得月舫楼体与经营史　https://mjs.um.edu.my/index.php/JCLC/article/download/77511/20964#page=157
+得月舫历史外观　https://www.jzzp.com/About/notice/32_959.html
+得月舫及引桥轮廓　https://www.openstreetmap.org/way/163223430　https://www.openstreetmap.org/way/831222083
+拱北口岸广场　https://www.xkb.com.cn/articleDetail/320078
+珠海中心三角平面　https://www.zhuhai.gov.cn/xw/ztjj/zhszdlyxxgkzl/gyqyxxgk/qyjjyxqk/content/post_2738216.html
+横琴国际金融中心　https://www.aedas.com/sc/project/hengqin-international-financial-center/
+拱北口岸联检楼　https://www.jshj.cn/hjfgsyz/newsview/10009
+珠海市体育中心主场　https://zh.bendibao.com/news/202084/54123.shtm
+日月贝　https://www.zhxz.gov.cn/wlxz/tsjd/content/post_3590056.html
+珠海博物馆与规划展览馆　https://www.gmp.de/cn/projects/683/zhuhai-city-museum
+金湾华发商都　https://10design.co/zh/project/jinwan-mall
+南屏华发商都　https://www.cnhuafas.com/product/details?coId=213&newsId=721&routeKey=%2Fproduct%2Fbusiness
+长隆飞船乐园　https://www.chimelong.com/group/about/
+湾仔沙店与扬名广场店历史楼层参考　https://www.sohu.com/a/416303769_120093877
+扬名广场外观参考　https://www.exmoo.com/article/71507.html
+鲸鲨馆　https://www.chimelong.com/zh/oceankingdom/exhibition/2324.html
+珠海博物馆展览　https://www.zhmuseum.org.cn/zhanlan/changInfo?id=24
+中山大学海琴二号　https://www.sysu.edu.cn/news/info/2161/495081.htm
+海泉湾帆酒店　https://www.ctg.cn/article/18929
+横琴总部大厦　https://architizer.com/projects/zhuhai-hengqin-headquarters-complex-phase-ii/
+方达成大厦　https://www.gooood.cn/zhuhai-hengqin-fang-da-cheng-tower-by-aube.htm
+港珠澳大桥　https://www.gdhmo.gov.cn/kjjcssjs/content/post_73322.html
+
+Additional public domain materials, 6.6.0
+Poly Haven • CC0 • https://polyhaven.com/license
+https://polyhaven.com/a/concrete_pavement  (albedo, OpenGL normal)
+https://polyhaven.com/a/painted_plaster_wall  (albedo)
+https://polyhaven.com/a/grey_tiles  (albedo)
+https://polyhaven.com/a/island_tree_03  (leaf albedo and cutout mask only)
+https://polyhaven.com/a/wood_table_001  (finished wood)
+https://polyhaven.com/a/rough_linen  (fabric)
+https://polyhaven.com/a/marble_01  (polished stone)
+
+6.6.0 海岛和公共设施造型参考
+省级文保规划《广东省文物保护单位蚊尾洲灯塔保护规划（2023—2035年）》规划图纸 1、3、7、8、9
+https://upload.wikimedia.org/wikipedia/commons/e/e7/%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E8%9A%8A%E5%B0%BE%E6%B4%B2%E7%81%AF%E5%A1%94%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92%EF%BC%882023-2035%E5%B9%B4%EF%BC%89.pdf
+珠海特区报《桂山老灯塔绽放新魅力》
+https://gdxk.southcn.com/zh/xwbd/content/post_685197.html
+桂山岛防波堤灯塔
+https://k.sina.cn/article_5787187353_158f178990200218no.html
+珠海水控集团 刊物第 21 页
+https://www.zhuhai-water.com.cn/Upload/main/ContentManage/Article/File/2021/04/02/202104021658153769.pdf#page=23
+香山云道沿线服务设施
+https://static.nfnews.com/content/202512/16/c11998546.html
+上述建筑与设施为程序建模。岛形根据总平面比例尺绘制，局部等高线之间的起伏、构件、遗迹、灯色与点位为近似表达。
+
+6.7.0  望月山下 · 二中与珠海体育中心
+感谢 ZH2 Odyssey（二中奥德赛）公开的校园漫游和校区资料。本作将场地轮廓、相对位置、设施线索与玩家照片及说明、其他公开实景分开比对，使用自身的程序模型、材质、导航和交互。未引入该项目的角色、代码、建筑资源或贴图。两款作品均为非官方项目。
+https://cbddl00.github.io/erzhong-manyou/
+https://github.com/CBDDL00/erzhong-manyou/blob/main/NOTICE.md
+https://github.com/CBDDL00/erzhong-manyou/blob/main/data/map.json
+校区地理数据参考 © OpenStreetMap contributors，Open Database License 1.0
+https://www.openstreetmap.org/way/490471948
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+校史、场地、风雨长廊、运动项目与校内生活记录
+https://www.zhuhai.gov.cn/zw/ggqsydw/jy/content/post_3444024.html
+https://static.nfnews.com/content/202012/08/c4403008.html
+https://pub-zhtb.hizh.cn/s/202401/30/AP65b8dc03e4b0e0005dcb0aa0.html
+https://pc.nfnews.com/5212/3506414.html
+https://www.sohu.com/a/627509817_100116740
+https://www.sohu.com/a/333975498_771787
+https://www.sohu.com/a/317148485_401391
+https://www.musiceol.com/news/html/2013-3/20133261617339340035.html
+https://static.nfnews.com/content/202007/22/c3798415.html?enterColumnId=37408
+
+盛和苑与市体育中心形态核对
+https://mfang.58.com/zh/xinfang/xq100390457/
+https://news.lianjia.com/zh/xiaoqu/6320026304707569.html
+https://pub-zhtb.hizh.cn/a/202308/24/AP64e75f64e4b0a28844f934d9.html
+https://commons.wikimedia.org/wiki/File:Zhuhai_Sports_Center2021.jpg
+https://www.nfty.com.cn/index.php?a=index&aid=3579&c=View&m=home
+https://www.iamyx.com/venues/view.jsf?venues=1776777
+https://ep.ycwb.com/epaper/gdjs/h5/html5/2024-04/12/content_1168_640045.htm
+资料年份有差异。建筑与地貌为手工和程序建模，局部朝向、尺寸、内装、灯光、看台、动线及展陈为推绘。仅供游戏漫游，不作为实地测绘或导航依据。校门设备按玩家描述制作，识别与检测仅在游戏中模拟。
+
