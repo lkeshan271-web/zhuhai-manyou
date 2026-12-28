@@ -259,7 +259,7 @@ https://polyhaven.com/a/aerial_grass_rock
 https://polyhaven.com/a/bark_brown_01
 https://polyhaven.com/a/weathered_brown_planks
 
-实景资料仅供造型参考，参考页提供原出处链接。游戏中的音效由 Web Audio 实时生成。
+实景资料仅供造型参考，参考页提供原出处链接。游戏音响通过 Web Audio 播放并实时混合。本版保留的脚步、木板与树叶拟音由 OpenAI Sound 生成，经剪辑、分层、调音后封装。游戏中未嵌入街景参考视频的原声。
 
 城市数据与模型许可
 
@@ -362,7 +362,7 @@ https://www.zhuhai-water.com.cn/Upload/main/ContentManage/Article/File/2021/04/0
 https://static.nfnews.com/content/202512/16/c11998546.html
 上述建筑与设施为程序建模。岛形根据总平面比例尺绘制，局部等高线之间的起伏、构件、遗迹、灯色与点位为近似表达。
 
-6.7.0  望月山下 · 二中与珠海体育中心
+6.8.0  望月山下 · 二中与珠海体育中心
 感谢 ZH2 Odyssey（二中奥德赛）公开的校园漫游和校区资料。本作将场地轮廓、相对位置、设施线索与玩家照片及说明、其他公开实景分开比对，使用自身的程序模型、材质、导航和交互。未引入该项目的角色、代码、建筑资源或贴图。两款作品均为非官方项目。
 https://cbddl00.github.io/erzhong-manyou/
 https://github.com/CBDDL00/erzhong-manyou/blob/main/NOTICE.md
@@ -393,3 +393,44 @@ https://www.iamyx.com/venues/view.jsf?venues=1776777
 https://ep.ycwb.com/epaper/gdjs/h5/html5/2024-04/12/content_1168_640045.htm
 资料年份有差异。建筑与地貌为手工和程序建模，局部朝向、尺寸、内装、灯光、看台、动线及展陈为推绘。仅供游戏漫游，不作为实地测绘或导航依据。校门设备按玩家描述制作，识别与检测仅在游戏中模拟。
 
+
+6.9.0 新增街景建模参考
+珠海公交 9 路沿线实拍（约 55 分 10 秒起） https://www.bilibili.com/video/BV18M4y1J7jS/?t=3311
+珠海公交 B5 路沿线实拍（约 2 分 02 秒起） https://www.bilibili.com/video/BV1PE411o79Z/?t=122
+珠海特区报关于风雨长廊的报道 https://pub-zhtb.hizh.cn/s/202401/30/AP65b8dc03e4b0e0005dcb0aa0.html
+沿街立面、树木、街巷及站台以不同时期的行车画面推绘，局部设施采用游戏化布局。未将实拍画面作为贴图使用。
+
+6.9.1 渲染优化
+天空使用此前列出的 Kloofendal 48d Partly Cloudy (Pure Sky) 数据，按原取景和曝光预处理为 4K WebP 贴图，运行时解码为线性亮度。原素材的来源和授权不变。
+
+6.15.0  珠海实景取材说明
+北门与外围采用不同时期的道路影像，校内补充公开照片和视频。室内摆设、楼层衔接、机位、站台、地道及取材未覆盖的空间按游戏比例建模。
+永旺按营业期表现，地图不提供营业信息。建筑、招牌和海报为程序绘制，名称和商标属于各自权利人。没有内嵌地图全景或视频素材。
+珠海二中北门　https://map.baidu.com/@12643855.55,2528335.29,21z,87t,-66.18h#panoid=0900630012221209141456365AC&panotype=street&heading=115.79&pitch=5.52&l=21&tn=B_NORMAL_MAP&sc=0&newmap=1&shareurl=1&pid=0900630012221209141456365AC
+共建暖心长廊　https://pub-zhtb.hizh.cn/s/202401/30/AP65b8dc03e4b0e0005dcb0aa0.html
+操场及蓝顶房，约 00:24　https://www.bilibili.com/video/BV1YzQ2YWEHN/?t=24
+珠海二中校内照片　https://www.sohu.com/a/317148485_401391
+扬名一期外景　https://map.baidu.com/@12644401.23,2528964.95,21z,87t,28.11h#panoid=09006300122111081425090036P&panotype=street&heading=60.8&pitch=7.6&l=13&tn=B_NORMAL_MAP&sc=0&newmap=1&shareurl=1&pid=09006300122111081425090036P
+扬名广场与永旺　https://www.sohu.com/a/280923553_99908924
+凤凰南路天桥　https://pub-zhtb.hizh.cn/s/202304/24/AP64463da3e4b068d1bca0fe7a.html
+麦当劳门店　https://www.mcdonalds.com.cn/page/Mchappyrun-2020-restaurant-list
+永旺营业时间背景　https://m.21jingji.com/article/20260303/herald/236f43cc7a3aed2f001615c69fc80e15.html
+香炉湾外景　https://map.baidu.com/@12644798.14,2527589.09,21z,87t,15.52h#panoid=0900630012201004095027357HI&panotype=street&heading=344.48&pitch=0&l=21&tn=B_NORMAL_MAP&sc=0&newmap=1&shareurl=1&pid=0900630012201004095027357HI
+人民医院外景　https://map.baidu.com/@12644138.41,2528798.4,21z,87t,115.66h#panoid=0900630012221209150954682AC&panotype=street&heading=330.32&pitch=13.3&l=21&tn=B_NORMAL_MAP&sc=0&newmap=1&shareurl=1&pid=0900630012221209150954682AC
+香山湖公园外景　https://map.baidu.com/@12639291,2530145,21z
+珠海万象汇室内设计　https://www.flamedesigngroup.com/work/unitechmixc-int.html
+珠海市人民医院门诊　https://pub-zhtb.hizh.cn/a/202608/06/AP6a748ae4e4b0d58931369f13.html
+
+6.15.1  香山云道、住宅街区与立交
+香山云道线路和住宅地块使用同一批 OpenStreetMap 贡献者数据（ODbL 1.0）。高程以地形栅格及桥面纵坡拟合。现有测绘点之间的高度、护栏、观景平台、植物、设备、建筑外装和未记录的层数为游戏复原。地图里程按行走路线计算，不能用作测绘与导航依据。GT 02 为本作原创造型。
+云道全线与出入口　https://pub-zhtb.hizh.cn/a/202303/01/AP63ff4e4be4b0f9a607fe8dc6.html
+鸡公山示范段　https://pub-zhtb.hizh.cn/a/202101/08/AP5ff7d81fe4b036a91f7290ce.html
+云道坡度及建设资料　https://www.zhzf-group.com/news/info.aspx?itemid=1910
+观光电梯　https://www.zhzf-group.com/news/info.aspx?itemid=1356
+大镜山段　https://www.zhzf-group.com/report/info.aspx?itemid=1838
+沿线步行图文　https://timhiking.com/hk/ublog.php?d=385
+海天公园瀑布　https://gd.sina.cn/city/csgz/2020-09-26/city-iivhvpwy9007019.d.html
+仁恒星园　https://www.okhome.com/loupan/410.html
+五洲花城　https://zh.esf.fang.com/loupan/2812118144/photo/
+格力广场设计资料　https://www.lacime-sh.com/index/index/Caseinfo.html?id=51
+实景照片和线路资料仅供观察设计参考，本版未收录这些网页的照片。
